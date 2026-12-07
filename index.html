@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSpace - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1 onclick="hartaKarun()">📚 BookSpace</h1>
+    <p>Perpustakaan Digital</p>
+</header>
+
+<nav>
+    <a href="#koleksi">Koleksi Buku</a>
+    <a href="#bukuSaya">Buku Saya</a>
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showRegister()">Daftar</button>
+</nav>
+
+<!-- HALAMAN LOGIN -->
+<div id="loginPage" class="auth-box">
+    <h2>Login Akun</h2>
+    <input id="loginUser" type="text" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+    <p>Belum punya akun?
+        <a onclick="showRegister()">Daftar di sini</a>
+    </p>
+</div>
+
+<!-- HALAMAN DAFTAR -->
+<div id="registerPage" class="auth-box hidden">
+    <h2>Daftar Akun</h2>
+    <input id="regUser" type="text" placeholder="Buat Username">
+    <input id="regPass" type="password" placeholder="Buat Password">
+    <button onclick="register()">Daftar</button>
+    <p>Sudah punya akun?
+        <a onclick="showLogin()">Login di sini</a>
+    </p>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<main id="homePage" class="hidden">
+
+    <section class="welcome">
+        <h2>Assalamualaikum Ahlan Wasahlan 👋</h2>
+        <p>Selamat datang di perpustakaan digital BookSpace.</p>
+        <button onclick="logout()">Logout</button>
+    </section>
+
+    <section id="koleksi">
+        <h2>📚 Koleksi Buku</h2>
+
+        <input type="text" id="cariBuku"
+        placeholder="Cari judul atau penulis buku..."
+        oninput="cariBuku()">
+
+        <div class="books" id="daftarKoleksi">
+
+            <div class="book">
+                <h3>Laskar Pelangi</h3>
+                <p>Andrea Hirata</p>
+                <button class="btn-simpan"
+                onclick="simpanBuku('Laskar Pelangi')">
+                    Simpan Buku
+                </button>
+            </div>
+
+            <div class="book">
+                <h3>Bumi</h3>
+                <p>Tere Liye</p>
+                <button class="btn-simpan"
+                onclick="simpanBuku('Bumi')">
+                    Simpan Buku
+                </button>
+            </div>
+
+            <div class="book">
+                <h3>Filosofi Teras</h3>
+                <p>Henry Manampiring</p>
+                <button class="btn-simpan"
+                onclick="simpanBuku('Filosofi Teras')">
+                    Simpan Buku
+                </button>
+            </div>
+
+            <div class="book">
+                <h3>Negeri 5 Menara</h3>
+                <p>Ahmad Fuadi</p>
+                <button class="btn-simpan"
+                onclick="simpanBuku('Negeri 5 Menara')">
+                    Simpan Buku
+                </button>
+            </div>
+
+            <div class="book">
+                <h3>Atomic Habits</h3>
+                <p>James Clear</p>
+                <button class="btn-simpan"
+                onclick="simpanBuku('Atomic Habits')">
+                    Simpan Buku
+                </button>
+            </div>
+
+        </div>
+        <p id="pesanKosong" class="hidden">Buku tidak ditemukan.</p>
+    </section>
+
+    <section id="bukuSaya">
+        <h2>📖 Buku Saya</h2>
+        <ul id="daftarBuku"></ul>
+    </section>
+
+</main>
+
+<!-- POPUP HARTA KARUN -->
+<div id="popupHarta" class="popup">
+    <div class="popup-content">
+        <div class="harta-icon">💎</div>
+        <h2>Anda menemukan Harta Karun</h2>
+        <button onclick="tutupPopup()">OK</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 BookSpace | Perpustakaan Digital
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
